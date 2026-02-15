@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}DBT Bridge • SMS{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4">
+    <h1 class="h4 mb-1">DBT Project Bridge</h1>
+    <div class="text-secondary">This section links your Full Stack (Django) project with your DBT (SQL & NoSQL) project.</div>
+
+    <div class="row g-3 mt-3">
+      <div class="col-12 col-lg-6">
+        <div class="p-4 rounded-4 bg-white border h-100">
+          <div class="fw-semibold mb-1">MySQL (SQL)</div>
+          <div class="text-secondary small mb-3">View students + filtering + aggregates from your DBT MySQL database.</div>
+          <a class="btn btn-outline-primary rounded-3" href="{% url 'dbt_mysql_students' %}">Open MySQL Students</a>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="p-4 rounded-4 bg-white border h-100">
+          <div class="fw-semibold mb-1">MongoDB (NoSQL)</div>
+          <div class="text-secondary small mb-3">View students + aggregates from your DBT MongoDB collection.</div>
+          <a class="btn btn-outline-primary rounded-3" href="{% url 'dbt_mongo_students' %}">Open MongoDB Students</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 p-3 rounded-4 bg-gradient-soft">
+      <div class="fw-semibold mb-1">Sync tip</div>
+      <div class="text-secondary small mb-2">
+        To push Django students into both databases run:
+        <code>python manage.py sync_students</code>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

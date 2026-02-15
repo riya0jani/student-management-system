@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Edit Achievement{% else %}Add Achievement{% endif %} • SMS{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4 p-md-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="h4 mb-1">{% if object %}Edit Achievement{% else %}Add Achievement{% endif %}</h1>
+        <div class="text-secondary">
+          {% if student_locked %}Adding for <span class="fw-semibold">{{ student.name }}</span> ({{ student.register_number }}){% else %}
+          Fill the achievement details below
+          {% endif %}
+        </div>
+      </div>
+      <a class="btn btn-outline-secondary rounded-3" href="{% url 'student_list' %}">Back</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <label class="form-label">Student</label>
+          {{ form.student }}
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Category</label>
+          {{ form.category }}
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Title</label>
+          {{ form.title }}
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Date</label>
+          {{ form.date }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Description</label>
+          {{ form.description }}
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Proof (file)</label>
+          {{ form.proof }}
+          <div class="form-text">Upload certificate, screenshot, PDF, image, etc.</div>
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Status</label>
+          {{ form.status }}
+          <div class="form-text">Default: Pending</div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <button class="btn btn-primary rounded-3 px-4" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

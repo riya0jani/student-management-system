@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Dashboard • SMS{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+          <div>
+            <h1 class="h4 mb-1">Dashboard</h1>
+            <div class="text-secondary">Quick snapshot of students and achievements</div>
+          </div>
+          <div class="d-flex gap-2">
+            <a class="btn btn-primary rounded-3" href="{% url 'student_add' %}">+ Add Student</a>
+            <a class="btn btn-outline-primary rounded-3" href="{% url 'achievement_add' %}">+ Add Achievement</a>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+          <div class="col-12 col-md-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Students</div>
+              <div class="stat-value">{{ total_students }}</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="stat-card">
+              <div class="stat-label">Active Students</div>
+              <div class="stat-value">{{ active_students }}</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="stat-card">
+              <div class="stat-label">Achievements</div>
+              <div class="stat-value">{{ total_achievements }}</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="stat-card">
+              <div class="stat-label">Pending</div>
+              <div class="stat-value">{{ pending }}</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <h2 class="h6 text-uppercase text-secondary mb-3">Recent Students</h2>
+            <div class="list-group list-group-flush rounded-4 overflow-hidden">
+              {% for s in recent_students %}
+                <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                   href="{% url 'student_detail' s.pk %}">
+                  <div>
+                    <div class="fw-semibold">{{ s.name }}</div>
+                    <div class="small text-secondary">{{ s.register_number }} • {{ s.course }}</div>
+                  </div>
+                  <span class="badge rounded-pill {% if s.status == 'active' %}bg-success{% else %}bg-secondary{% endif %}">
+                    {{ s.get_status_display }}
+                  </span>
+                </a>
+              {% empty %}
+                <div class="list-group-item text-secondary">No students yet.</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <h2 class="h6 text-uppercase text-secondary mb-3">Recent Achievements</h2>
+            <div class="list-group list-group-flush rounded-4 overflow-hidden">
+              {% for a in recent_achievements %}
+                <a class="list-group-item list-group-item-action" href="{% url 'student_detail' a.student.pk %}">
+                  <div class="d-flex justify-content-between">
+                    <div class="fw-semibold">{{ a.title }}</div>
+                    <span class="badge rounded-pill status-badge status-{{ a.status }}">{{ a.get_status_display }}</span>
+                  </div>
+                  <div class="small text-secondary">
+                    {{ a.student.register_number }} • {{ a.category.name }} • {{ a.date }}
+                  </div>
+                </a>
+              {% empty %}
+                <div class="list-group-item text-secondary">No achievements yet.</div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-4">
+        <h2 class="h6 text-uppercase text-secondary mb-3">Top Categories</h2>
+        <div class="vstack gap-2">
+          {% for c in by_category %}
+            <div class="d-flex justify-content-between align-items-center p-3 rounded-4 bg-white border">
+              <div class="fw-semibold">{{ c.name }}</div>
+              <span class="badge rounded-pill bg-dark-subtle text-dark">{{ c.total }}</span>
+            </div>
+          {% empty %}
+            <div class="text-secondary">Add categories in Admin.</div>
+          {% endfor %}
+        </div>
+
+        <div class="mt-4 p-3 rounded-4 bg-gradient-soft">
+          <div class="fw-semibold mb-1">Admin Tools</div>
+          <div class="text-secondary small mb-2">Manage categories and view all records</div>
+          <a class="btn btn-outline-secondary btn-sm rounded-3" href="/admin/" target="_blank">Open Admin</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}MySQL Students • DBT Bridge{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">MySQL Students</h1>
+    <div class="text-secondary">Live data from <code>dbt_student_db.students</code></div>
+  </div>
+  <a class="btn btn-outline-secondary rounded-3" href="{% url 'dbt_home' %}">Back</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr class="text-secondary">
+                <th>ID</th><th>Name</th><th>Reg No</th><th>Department</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for r in rows %}
+              <tr>
+                <td>{{ r.id }}</td>
+                <td class="fw-semibold">{{ r.name }}</td>
+                <td>{{ r.register_number }}</td>
+                <td>{{ r.department }}</td>
+                <td>{{ r.status }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-center text-secondary py-4">No rows found / connection failed.</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 mb-3">
+      <div class="card-body p-4">
+        <div class="fw-semibold mb-2">Aggregate: Count by Department</div>
+        <div class="vstack gap-2">
+          {% for d in stats.by_department %}
+            <div class="d-flex justify-content-between p-2 rounded-3 bg-white border">
+              <span>{{ d.department }}</span><span class="fw-semibold">{{ d.total }}</span>
+            </div>
+          {% empty %}
+            <div class="text-secondary small">No data.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <div class="fw-semibold mb-2">Aggregate: Count by Status</div>
+        <div class="vstack gap-2">
+          {% for s in stats.by_status %}
+            <div class="d-flex justify-content-between p-2 rounded-3 bg-white border">
+              <span>{{ s.status }}</span><span class="fw-semibold">{{ s.total }}</span>
+            </div>
+          {% empty %}
+            <div class="text-secondary small">No data.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
